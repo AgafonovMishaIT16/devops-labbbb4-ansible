@@ -44,7 +44,7 @@ VM-1 (Ansible, 10.0.2.15)  --SSH-->  VM-2 (nginx, 10.0.2.16)
 ip addr && ping -c 3 10.0.2.16
 ```
 
-![Сетевые настройки VM-1 и ping до VM-2](screenshots/02-network-ping.jpg)
+![Сетевые настройки VM-1 и ping до VM-2](02-network-ping.jpg)
 
 ### 2. Пользователь runner на VM-2
 
