@@ -1,0 +1,28 @@
+---
+- name: Deploy nginx web server
+  hosts: webservers
+  remote_user: runner
+  become: true
+  become_method: sudo
+  gather_facts: true
+
+  tasks:
+    - name: Install nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Copy index.html
+      ansible.builtin.copy:
+        src: ./index.html
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Start and enable nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
